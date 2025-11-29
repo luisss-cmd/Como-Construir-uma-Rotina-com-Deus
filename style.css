@@ -1,0 +1,398 @@
+/* --- GERAL & VARIÁVEIS --- */
+:root {
+    --font-primary: 'Montserrat', sans-serif;
+    --font-secondary: 'Lora', serif;
+    --color-background: #121212; /* Fundo preto/cinza escuro */
+    --color-text: #F5F5F5; /* Texto branco suave */
+    --color-primary: #D4AF37; /* Dourado para títulos e destaques */
+    --color-secondary: #282828; /* Cinza um pouco mais claro para seções */
+    --color-accent: #FFD700; /* Dourado mais brilhante para o botão principal */
+    --color-dark: #1E1E1E; /* Cor para os cards */
+    --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.2);
+    --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.7;
+    position: relative; /* Necessário para o z-index das seções funcionar */
+}
+
+/* --- FUNDO DE ESTRELAS --- */
+#starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Coloca o canvas atrás de todo o conteúdo */
+}
+
+/* --- ESTRUTURA E SEÇÕES --- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+main, header, footer {
+    position: relative; /* Garante que o conteúdo fique sobre o canvas */
+    z-index: 1;
+}
+
+section {
+    padding: 80px 0;
+    /* Fundo transparente para que o canvas seja visível */
+    background-color: transparent;
+}
+
+
+.section-title {
+    font-family: var(--font-secondary);
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 2rem auto;
+    font-size: 1.1rem;
+    color: #a0a0a0;
+}
+
+/* --- ANIMAÇÃO DE FADE-IN --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* --- SEÇÃO HERO --- */
+.hero-section {
+    padding: 80px 0;
+    text-align: center;
+    background: transparent;
+    border-bottom: 1px solid #333;
+}
+
+.hero-title {
+    font-family: var(--font-secondary);
+    font-size: 3rem;
+    color: var(--color-primary);
+    max-width: 900px;
+    margin: 0 auto 1rem auto;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 2.5rem auto;
+    color: #cccccc;
+}
+
+/* Mockup do E-book */
+.hero-ebook-mockup {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+    perspective: 1000px;
+}
+
+.book {
+    position: relative;
+    width: 250px;
+    height: 350px;
+    transform-style: preserve-3d;
+    transform: rotateY(-30deg);
+    transition: transform 0.5s ease;
+}
+
+.book:hover {
+    transform: rotateY(-20deg) scale(1.05);
+}
+
+.book-cover {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--color-primary);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    border-radius: 4px 8px 8px 4px;
+    box-shadow: var(--shadow-medium);
+    transform: translateZ(20px);
+}
+
+.book-cover h2, .book-cover .author {
+    color: var(--color-background); /* Texto escuro no fundo dourado */
+}
+
+.book-cover h2 {
+    font-family: var(--font-secondary);
+    font-size: 2rem;
+    text-align: center;
+}
+
+.book-cover .author {
+    font-family: var(--font-primary);
+    font-weight: 300;
+    margin-top: 1rem;
+    font-size: 1rem;
+}
+
+.book-spine {
+    position: absolute;
+    width: 40px;
+    height: 100%;
+    background: #A38B2C; /* Dourado mais escuro */
+    transform: rotateY(90deg) translateZ(-230px);
+    border-radius: 8px 4px 4px 8px;
+}
+
+.primary-cta {
+    margin-top: 2rem;
+}
+
+/* --- BOTÕES --- */
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--color-accent);
+    color: #333; /* Texto escuro para contrastar com o dourado */
+    font-family: var(--font-primary);
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-decoration: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.2); /* Brilho dourado no hover */
+}
+
+.cta-button .kiwify-icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* --- SEÇÃO "O QUE VOCÊ VAI APRENDER" --- */
+.learn-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.learn-item {
+    background: rgba(30, 30, 30, 0.7); /* Fundo semi-transparente */
+    backdrop-filter: blur(5px); /* Efeito de vidro fosco */
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid #333;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.learn-item:hover {
+    transform: translateY(-10px);
+    border-color: var(--color-primary);
+}
+
+.learn-item .learn-icon {
+    font-size: 2rem;
+    color: var(--color-accent);
+    margin-bottom: 1rem;
+}
+
+.learn-item h3 {
+    font-family: var(--font-secondary);
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* --- SEÇÃO DEPOIMENTOS --- */
+.testimonials-section {
+    background-color: rgba(18, 18, 18, 0.5); /* Fundo semi-transparente para diferenciar a seção */
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.testimonial-card {
+    background: rgba(30, 30, 30, 0.7);
+    backdrop-filter: blur(5px);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid #444;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.testimonial-card p {
+    font-style: italic;
+    color: #cccccc;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.author-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    opacity: 0.7;
+}
+
+.testimonial-author span {
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+/* --- SEÇÃO "POR QUÊ?" --- */
+.why-section .container {
+    max-width: 800px;
+    background: rgba(30, 30, 30, 0.7);
+    backdrop-filter: blur(5px);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid #333;
+}
+
+.why-section ul {
+    list-style: none;
+    margin-top: 2rem;
+}
+
+.why-section ul li {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+    position: relative;
+}
+
+.why-section ul li::before {
+    content: '✨';
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+/* --- SEÇÃO CTA FINAL --- */
+.cta-title {
+    font-family: var(--font-secondary);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-text);
+}
+
+.cta-price {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+.cta-price span {
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+.cta-final-price {
+    font-size: 4rem;
+    font-weight: bold;
+    color: var(--color-accent);
+    margin-bottom: 0.5rem;
+}
+
+.cta-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+.cta-section small {
+    display: block;
+    margin-top: 1rem;
+    opacity: 0.8;
+}
+
+/* --- RODAPÉ --- */
+.footer-section {
+    background-color: #000;
+    color: #adb5bd;
+    padding: 40px 0;
+    text-align: center;
+    font-size: 0.9rem;
+    border-top: 1px solid #333;
+}
+
+.footer-section p {
+    max-width: 600px;
+    margin: 0 auto 10px auto;
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    section {
+        padding: 60px 0;
+    }
+
+    .section-title, .hero-title, .cta-title {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle, .section-subtitle, .cta-subtitle {
+        font-size: 1rem;
+    }
+
+    .book {
+        width: 200px;
+        height: 280px;
+    }
+
+    .book-spine {
+        width: 30px;
+        transform: rotateY(90deg) translateZ(-185px);
+    }
+}
